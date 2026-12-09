@@ -1,0 +1,1503 @@
+
+<!DOCTYPE html>
+<html lang="bn" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>বাংলাদেশ ও মাদ্রাসা শিক্ষা বোর্ড জিপিএ ক্যালকুলেটর (১ম - ১০ম শ্রেণি)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri, Noto Sans Bengali & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans Bengali', 'Hind Siliguri', 'Inter', 'sans-serif'],
+                        num: ['Inter', 'Noto Sans Bengali', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* নাম্বার ইনপুটের ডিফল্ট অ্যারো চিহ্ন লুকানো */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        .smooth-transition {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .bg-subtle-grid {
+            background-image: radial-gradient(rgba(100, 116, 139, 0.16) 1.25px, transparent 1.25px);
+            background-size: 22px 22px;
+        }
+
+        /* হরাইজন্টাল স্ক্রলবার লুকানো */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen font-sans smooth-transition bg-subtle-grid pb-16">
+
+    <!-- হেডার সেকশন -->
+    <header id="main-header" class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-emerald-900 dark:from-slate-900 dark:via-indigo-950 dark:to-emerald-950 text-white shadow-lg border-b border-white/15 sticky top-0 z-30 smooth-transition">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 sm:py-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div id="header-icon-box" class="w-11 h-11 rounded-2xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-amber-300 shrink-0 shadow-inner smooth-transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-xl md:text-2xl font-extrabold leading-tight tracking-tight">বাংলাদেশ ও মাদ্রাসা শিক্ষা বোর্ড জিপিএ ক্যালকুলেটর</h1>
+                    <p class="text-xs sm:text-sm text-white/85 mt-0.5">১ম থেকে ১০ম শ্রেণি • অর্ধবার্ষিক, বার্ষিক ও সমন্বিত ফলাফল</p>
+                </div>
+            </div>
+
+            <!-- ডান পাশের কন্ট্রোল বাটনসমূহ -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="open-grading-modal" class="px-3 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-bold smooth-transition active:scale-95 flex items-center gap-1.5">
+                    <span class="w-5 h-5 rounded-full bg-amber-400 text-slate-950 font-num font-extrabold text-xs flex items-center justify-center">?</span>
+                    <span class="hidden sm:inline">গ্রেডিং স্কেল দেখুন</span>
+                </button>
+                <button id="theme-toggle" title="ডার্ক/লাইট মোড পরিবর্তন" class="p-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 smooth-transition active:scale-95">
+                    <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden dark:block text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 block dark:hidden text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- মূল কন্টেইনার -->
+    <main class="max-w-6xl mx-auto px-3 sm:px-4 pt-5 space-y-4">
+
+        <!-- বোর্ড নির্বাচন ট্যাব (২টি প্রধান বিভাগ) -->
+        <section class="bg-white dark:bg-slate-900 rounded-3xl p-2 shadow-sm border border-slate-200 dark:border-slate-800">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <!-- ট্যাব ১: বাংলাদেশ শিক্ষা বোর্ড -->
+                <button id="board-general-btn" class="py-3.5 px-4 rounded-2xl text-sm sm:text-base font-extrabold smooth-transition flex items-center justify-center gap-2.5 border-2 border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                    <span>বাংলাদেশ শিক্ষা বোর্ড (সাধারণ স্কুল)</span>
+                </button>
+
+                <!-- ট্যাব ২: মাদ্রাসা শিক্ষা বোর্ড -->
+                <button id="board-madrasa-btn" class="py-3.5 px-4 rounded-2xl text-sm sm:text-base font-extrabold smooth-transition flex items-center justify-center gap-2.5 bg-gradient-to-r from-indigo-700 to-emerald-800 text-white shadow-md border-2 border-amber-400/50">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z" />
+                    </svg>
+                    <span>মাদ্রাসা শিক্ষা বোর্ড</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- শ্রেণি নির্বাচন, বিভাগ এবং পরীক্ষার ধরন প্যানেল -->
+        <section class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200 dark:border-slate-800 space-y-4">
+            
+            <!-- শ্রেণি নির্বাচন (১ম থেকে ১০ম শ্রেণি) -->
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <label class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                        <span id="accent-dot" class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+                        শ্রেণি নির্বাচন করুন (১ম - ১০ম শ্রেণি):
+                    </label>
+                    <span id="level-tag" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">
+                        ইবতেদায়ী স্তর
+                    </span>
+                </div>
+                <div id="class-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <!-- জাভাস্ক্রিপ্ট দিয়ে ১ম থেকে ১০ম শ্রেণির বাটন যুক্ত হবে -->
+                </div>
+            </div>
+
+            <!-- বিভাগ (৯ম-১০ম শ্রেণির জন্য) এবং পরীক্ষার ধরন -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-2 border-t border-slate-100 dark:border-slate-800 items-center">
+                
+                <!-- বিভাগ নির্বাচন (শুধু ৯ম ও ১০ম শ্রেণির জন্য দৃশ্যমান) -->
+                <div id="group-selector-wrapper" class="hidden md:col-span-6">
+                    <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">বিভাগ নির্বাচন করুন:</label>
+                    <div id="group-buttons-container" class="grid grid-cols-3 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl gap-1">
+                        <!-- জাভাস্ক্রিপ্ট দিয়ে বিভাগ বাটন লোড হবে -->
+                    </div>
+                </div>
+
+                <!-- পরীক্ষার ধরন নির্বাচন -->
+                <div id="exam-mode-wrapper" class="md:col-span-12">
+                    <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">পরীক্ষার ধরন নির্বাচন করুন:</label>
+                    <div class="grid grid-cols-3 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl gap-1">
+                        <button data-mode="half" class="mode-btn py-2 px-2 sm:px-3 rounded-lg text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 smooth-transition">
+                            অর্ধবার্ষিক পরীক্ষা
+                        </button>
+                        <button data-mode="annual" class="mode-btn py-2 px-2 sm:px-3 rounded-lg text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 smooth-transition">
+                            বার্ষিক পরীক্ষা
+                        </button>
+                        <button data-mode="combined" class="mode-btn py-2 px-2 sm:px-3 rounded-lg text-xs sm:text-sm font-bold text-white shadow-sm smooth-transition">
+                            সমন্বিত (অর্ধ + বার্ষিক)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- শ্রেণি তথ্য ব্যানার এবং কুইক অ্যাকশন বাটন -->
+            <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <div id="class-info-banner" class="text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl border smooth-transition">
+                    মাদ্রাসা শিক্ষা বোর্ড • ৪র্থ শ্রেণি • সমন্বিত পূর্ণমান: ১৬৫০ নম্বর
+                </div>
+
+                <div class="flex items-center gap-2 ml-auto w-full sm:w-auto">
+                    <button id="sample-btn" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-amber-100 dark:bg-amber-950/70 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-800 hover:bg-amber-200 dark:hover:bg-amber-900 text-xs sm:text-sm font-bold smooth-transition active:scale-95 flex items-center justify-center gap-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        <span>নমুনা নম্বর দিন</span>
+                    </button>
+                    <button id="reset-btn" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-300 dark:border-rose-800 hover:bg-rose-200 dark:hover:bg-rose-900 text-xs sm:text-sm font-bold smooth-transition active:scale-95 flex items-center justify-center gap-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        <span>সব মুছুন</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- প্রধান গ্রিড: বাম পাশে বিষয়সমূহ, ডান পাশে ফলাফল কার্ড -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- বাম কলাম: বিষয়ভিত্তিক নম্বর ইনপুট কার্ড -->
+            <div class="lg:col-span-7 space-y-3" id="subjects-container">
+                <!-- জাভাস্ক্রিপ্ট দিয়ে নির্বাচিত বোর্ড ও শ্রেণির বিষয়সমূহ এখানে লোড হবে -->
+            </div>
+
+            <!-- ডান কলাম: ফলাফল সারসংক্ষেপ কার্ড -->
+            <div class="lg:col-span-5 lg:sticky lg:top-24">
+                <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-xl border-2 border-slate-200 dark:border-slate-800 overflow-hidden">
+                    
+                    <!-- উপরের জিপিএ ডিসপ্লে ব্যানার -->
+                    <div id="result-banner" class="bg-gradient-to-br from-indigo-800 via-indigo-700 to-emerald-800 p-6 text-white text-center smooth-transition">
+                        <span id="status-badge" class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-white/20 border border-white/30 mb-2">
+                            নম্বর প্রদানের অপেক্ষায়
+                        </span>
+                        <p id="gpa-title-label" class="text-white/90 text-sm font-medium">সমন্বিত চূড়ান্ত জিপিএ (GPA)</p>
+                        <div class="flex items-baseline justify-center gap-1.5 my-1">
+                            <span id="final-gpa" class="font-num text-6xl font-extrabold tracking-tight">0.00</span>
+                            <span class="font-num text-lg font-semibold text-white/80">/ 5.00</span>
+                        </div>
+                        <div class="mt-2 inline-flex items-center gap-2 bg-black/25 px-4 py-1.5 rounded-xl border border-white/15">
+                            <span class="text-sm text-white/90">সামগ্রিক গ্রেড:</span>
+                            <span id="final-grade" class="font-num text-lg sm:text-xl font-bold text-amber-300">—</span>
+                        </div>
+                    </div>
+
+                    <!-- বিস্তারিত তথ্য ও পরিসংখ্যান -->
+                    <div class="p-5 sm:p-6 space-y-4">
+                        
+                        <!-- নির্দেশনামূলক বার্তা -->
+                        <div id="feedback-box" class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-700 dark:text-slate-200 text-center font-medium">
+                            প্রতিটি বিষয়ের সাদা ঘরে প্রাপ্ত নম্বর লিখুন।
+                        </div>
+
+                        <!-- ৪র্থ বিষয়ের বোনাস পয়েন্ট তথ্য (শুধুমাত্র ৯ম ও ১০ম শ্রেণির জন্য) -->
+                        <div id="optional-bonus-box" class="hidden p-3.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-xs text-indigo-900 dark:text-indigo-200 flex items-center justify-between">
+                            <span class="font-bold">ঐচ্ছিক (৪র্থ) বিষয় বোনাস পয়েন্ট:</span>
+                            <span id="optional-bonus-val" class="font-num font-extrabold text-sm text-indigo-700 dark:text-indigo-300">+0.00</span>
+                        </div>
+
+                        <!-- অকৃতকার্য বিষয়ের সতর্কবার্তা -->
+                        <div id="failed-alert" class="hidden p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-800 text-xs sm:text-sm">
+                            <p class="font-bold text-rose-700 dark:text-rose-300 mb-1">অকৃতকার্য আবশ্যিক বিষয়সমূহ (F গ্রেড):</p>
+                            <p id="failed-names" class="text-rose-600 dark:text-rose-200 font-semibold"></p>
+                        </div>
+
+                        <!-- অর্ধবার্ষিক ও বার্ষিক আলাদা সাব-টোটাল (সমন্বিত মোডে দৃশ্যমান) -->
+                        <div id="subtotals-grid" class="grid grid-cols-2 gap-3">
+                            <div class="p-3.5 rounded-2xl bg-sky-50/80 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/60">
+                                <p class="text-xs font-bold text-sky-800 dark:text-sky-300">অর্ধবার্ষিক মোট</p>
+                                <p class="font-num text-xl font-extrabold text-slate-800 dark:text-white mt-0.5">
+                                    <span id="half-yearly-total">0</span> <span class="text-xs font-normal text-slate-500">/ <span id="half-yearly-max">800</span></span>
+                                </p>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-teal-50/80 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800/60">
+                                <p class="text-xs font-bold text-teal-800 dark:text-teal-300">বার্ষিক মোট</p>
+                                <p class="font-num text-xl font-extrabold text-slate-800 dark:text-white mt-0.5">
+                                    <span id="annual-total">0</span> <span class="text-xs font-normal text-slate-500">/ <span id="annual-max">850</span></span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- সর্বমোট প্রাপ্ত নম্বর ও শতকরা হার -->
+                        <div id="grand-total-card" class="p-4 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/40 border-2 border-indigo-200 dark:border-indigo-800/70 flex items-center justify-between smooth-transition">
+                            <div>
+                                <p id="grand-total-label" class="text-xs font-bold text-indigo-950 dark:text-indigo-200">সর্বমোট প্রাপ্ত নম্বর (অর্ধ + বার্ষিক)</p>
+                                <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">শতকরা গড়: <span id="avg-percentage" class="font-num font-bold text-amber-600 dark:text-amber-400">0.00%</span></p>
+                            </div>
+                            <div class="text-right">
+                                <span id="grand-total" class="font-num text-2xl sm:text-3xl font-extrabold text-indigo-800 dark:text-indigo-300">0</span>
+                                <span class="font-num text-sm font-semibold text-slate-500 dark:text-slate-400">/ <span id="grand-total-max">1650</span></span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
+                                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">সম্পন্ন বিষয়</p>
+                                <p class="font-num text-lg font-extrabold text-slate-800 dark:text-white mt-0.5">
+                                    <span id="completed-subjects">0</span> <span class="text-xs font-normal text-slate-500">/ <span id="total-subjects-count">9</span></span>
+                                </p>
+                            </div>
+
+                            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
+                                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">মোট গ্রেড পয়েন্ট</p>
+                                <p id="total-gp" class="font-num text-lg font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">0.00</p>
+                            </div>
+                        </div>
+
+                        <!-- ফলাফল কপি বাটন -->
+                        <button id="copy-btn" class="w-full py-3.5 px-4 rounded-2xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-base shadow-lg shadow-indigo-600/25 smooth-transition active:scale-95 flex items-center justify-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                            </svg>
+                            <span>ফলাফল কপি করুন</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- গ্রেডিং স্কেল ও বোর্ড নিয়মাবলি মোডাল -->
+    <div id="grading-modal" class="fixed inset-0 bg-slate-950/65 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                <h3 class="text-lg font-bold">শিক্ষা বোর্ড গ্রেডিং স্কেল (১ম - ১০ম শ্রেণি)</h3>
+                <button id="close-grading-modal" class="p-1.5 rounded-lg bg-white/15 hover:bg-white/25">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="p-5 sm:p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+                <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+                    <table class="w-full text-xs sm:text-sm text-center">
+                        <thead class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold">
+                            <tr>
+                                <th class="py-2.5 px-2">নম্বরের হার (%)</th>
+                                <th class="py-2.5 px-2">২০০-তে</th>
+                                <th class="py-2.5 px-2">১০০-তে</th>
+                                <th class="py-2.5 px-2">৫০-এ</th>
+                                <th class="py-2.5 px-2">গ্রেড</th>
+                                <th class="py-2.5 px-2">পয়েন্ট</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-num">
+                            <tr class="bg-emerald-50/40 dark:bg-emerald-950/20">
+                                <td class="py-2 px-2">80% - 100%</td>
+                                <td class="py-2 px-2">160-200</td>
+                                <td class="py-2 px-2">80-100</td>
+                                <td class="py-2 px-2">40-50</td>
+                                <td class="py-2 px-2 font-bold text-emerald-600 dark:text-emerald-400">A+</td>
+                                <td class="py-2 px-2 font-bold">5.00</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-2">70% - 79%</td>
+                                <td class="py-2 px-2">140-159</td>
+                                <td class="py-2 px-2">70-79</td>
+                                <td class="py-2 px-2">35-39</td>
+                                <td class="py-2 px-2 font-bold text-teal-600 dark:text-teal-400">A</td>
+                                <td class="py-2 px-2 font-semibold">4.00</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-2">60% - 69%</td>
+                                <td class="py-2 px-2">120-139</td>
+                                <td class="py-2 px-2">60-69</td>
+                                <td class="py-2 px-2">30-34</td>
+                                <td class="py-2 px-2 font-bold text-sky-600 dark:text-sky-400">A-</td>
+                                <td class="py-2 px-2 font-semibold">3.50</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-2">50% - 59%</td>
+                                <td class="py-2 px-2">100-119</td>
+                                <td class="py-2 px-2">50-59</td>
+                                <td class="py-2 px-2">25-29</td>
+                                <td class="py-2 px-2 font-bold text-indigo-600 dark:text-indigo-400">B</td>
+                                <td class="py-2 px-2 font-semibold">3.00</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-2">40% - 49%</td>
+                                <td class="py-2 px-2">80-99</td>
+                                <td class="py-2 px-2">40-49</td>
+                                <td class="py-2 px-2">20-24</td>
+                                <td class="py-2 px-2 font-bold text-amber-600 dark:text-amber-400">C</td>
+                                <td class="py-2 px-2 font-semibold">2.00</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-2">33% - 39%</td>
+                                <td class="py-2 px-2">66-79</td>
+                                <td class="py-2 px-2">33-39</td>
+                                <td class="py-2 px-2">17-19</td>
+                                <td class="py-2 px-2 font-bold text-orange-600 dark:text-orange-400">D</td>
+                                <td class="py-2 px-2 font-semibold">1.00</td>
+                            </tr>
+                            <tr class="bg-rose-50/50 dark:bg-rose-950/20">
+                                <td class="py-2 px-2">&lt; 33%</td>
+                                <td class="py-2 px-2">00-65</td>
+                                <td class="py-2 px-2">00-32</td>
+                                <td class="py-2 px-2">00-16</td>
+                                <td class="py-2 px-2 font-bold text-rose-600 dark:text-rose-400">F</td>
+                                <td class="py-2 px-2 font-bold">0.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80 text-xs text-slate-600 dark:text-slate-300 space-y-1.5 leading-relaxed">
+                    <p>• <strong>পাস নম্বর:</strong> প্রতিটি আবশ্যিক বিষয়ে পূর্ণমানের ন্যূনতম ৩৩% নম্বর পেতে হবে (২০০-তে ৬৬, ১০০-তে ৩৩, এবং ৫০-এ ১৭)।</p>
+                    <p>• <strong>ঐচ্ছিক (৪র্থ) বিষয় (৯ম-১০ম শ্রেণি):</strong> এসএসসি ও দাখিল উভয় বোর্ডে ঐচ্ছিক বিষয়ে GP ২.০০-এর বেশি পেলে অতিরিক্ত পয়েন্ট (GP - 2.00) মোট গ্রেড পয়েন্টের সাথে যোগ হয়ে আবশ্যিক বিষয় সংখ্যা দিয়ে ভাগ হয় (সর্বোচ্চ GPA 5.00)। ঐচ্ছিক বিষয়ে F পেলে সামগ্রিক ফলাফল অকৃতকার্য হয় না।</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- কপি নোটিফিকেশন টোস্ট -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 dark:bg-emerald-600 text-white px-5 py-3 rounded-2xl shadow-2xl font-semibold text-sm flex items-center gap-2 z-50 opacity-0 pointer-events-none transition-opacity duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-emerald-400 dark:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        </svg>
+        <span>ফলাফল সফলভাবে কপি হয়েছে!</span>
+    </div>
+
+    <!-- অ্যাপ্লিকেশন লজিক -->
+    <script>
+        // ১ম থেকে ১০ম শ্রেণির তালিকা
+        const CLASSES_META = [
+            { id: '1', name: '১ম শ্রেণি', generalLevel: 'প্রাথমিক স্তর', madrasaLevel: 'ইবতেদায়ী স্তর' },
+            { id: '2', name: '২য় শ্রেণি', generalLevel: 'প্রাথমিক স্তর', madrasaLevel: 'ইবতেদায়ী স্তর' },
+            { id: '3', name: '৩য় শ্রেণি', generalLevel: 'প্রাথমিক স্তর', madrasaLevel: 'ইবতেদায়ী স্তর' },
+            { id: '4', name: '৪র্থ শ্রেণি', generalLevel: 'প্রাথমিক স্তর', madrasaLevel: 'ইবতেদায়ী স্তর' },
+            { id: '5', name: '৫ম শ্রেণি', generalLevel: 'প্রাথমিক সমাপনী মান', madrasaLevel: 'ইবতেদায়ী সমাপনী মান' },
+            { id: '6', name: '৬ষ্ঠ শ্রেণি', generalLevel: 'জুনিয়র স্কুল স্তর', madrasaLevel: 'জুনিয়র দাখিল স্তর' },
+            { id: '7', name: '৭ম শ্রেণি', generalLevel: 'জুনিয়র স্কুল স্তর', madrasaLevel: 'জুনিয়র দাখিল স্তর' },
+            { id: '8', name: '৮ম শ্রেণি', generalLevel: 'জুনিয়র স্কুল স্তর', madrasaLevel: 'জুনিয়র দাখিল স্তর' },
+            { id: '9', name: '৯ম শ্রেণি', generalLevel: 'মাধ্যমিক (SSC) স্তর', madrasaLevel: 'দাখিল স্তর' },
+            { id: '10', name: '১০ম শ্রেণি', generalLevel: 'মাধ্যমিক (SSC) স্তর', madrasaLevel: 'দাখিল স্তর' }
+        ];
+
+        // ==========================================
+        // ১. বাংলাদেশ শিক্ষা বোর্ড (সাধারণ স্কুল) সিলেবাস
+        // ==========================================
+        const GENERAL_SCHOOL_CURRICULUM = {
+            '1_2': [
+                { id: 'bangla', name: 'বাংলা', halfMax: 100, annualMax: 100, sampleHalf: 86, sampleAnnual: 90 },
+                { id: 'english', name: 'ইংরেজি', halfMax: 100, annualMax: 100, sampleHalf: 82, sampleAnnual: 86 },
+                { id: 'math', name: 'প্রাথমিক গণিত', halfMax: 100, annualMax: 100, sampleHalf: 88, sampleAnnual: 92 }
+            ],
+            '3_4_5': [
+                { id: 'bangla', name: 'বাংলা', halfMax: 100, annualMax: 100, sampleHalf: 84, sampleAnnual: 88 },
+                { id: 'english', name: 'ইংরেজি', halfMax: 100, annualMax: 100, sampleHalf: 80, sampleAnnual: 84 },
+                { id: 'math', name: 'প্রাথমিক গণিত', halfMax: 100, annualMax: 100, sampleHalf: 86, sampleAnnual: 90 },
+                { id: 'science', name: 'প্রাথমিক বিজ্ঞান', halfMax: 100, annualMax: 100, sampleHalf: 85, sampleAnnual: 89 },
+                { id: 'bgs', name: 'বাংলাদেশ ও বিশ্বপরিচয়', halfMax: 100, annualMax: 100, sampleHalf: 82, sampleAnnual: 86 },
+                { id: 'religion', name: 'ধর্ম ও নৈতিক শিক্ষা', halfMax: 100, annualMax: 100, sampleHalf: 90, sampleAnnual: 93 }
+            ],
+            '6_7_8': [
+                { id: 'bangla', name: 'বাংলা', halfMax: 100, annualMax: 100, sampleHalf: 82, sampleAnnual: 86 },
+                { id: 'english', name: 'ইংরেজি', halfMax: 100, annualMax: 100, sampleHalf: 78, sampleAnnual: 82 },
+                { id: 'math', name: 'গণিত', halfMax: 100, annualMax: 100, sampleHalf: 84, sampleAnnual: 88 },
+                { id: 'science', name: 'বিজ্ঞান', halfMax: 100, annualMax: 100, sampleHalf: 83, sampleAnnual: 87 },
+                { id: 'bgs', name: 'বাংলাদেশ ও বিশ্বপরিচয়', halfMax: 100, annualMax: 100, sampleHalf: 81, sampleAnnual: 85 },
+                { id: 'religion', name: 'ধর্ম ও নৈতিক শিক্ষা', halfMax: 100, annualMax: 100, sampleHalf: 88, sampleAnnual: 91 },
+                { id: 'ict', name: 'তথ্য ও যোগাযোগ প্রযুক্তি', halfMax: 50, annualMax: 50, sampleHalf: 43, sampleAnnual: 46 },
+                { id: 'digital_arts', name: 'ডিজিটাল প্রযুক্তি / শিল্প ও সংস্কৃতি / শারীরিক শিক্ষা', halfMax: 50, annualMax: 50, sampleHalf: 44, sampleAnnual: 47 }
+            ],
+            '9_10_science': [
+                { id: 'bangla1', name: 'বাংলা ১ম পত্র', halfMax: 100, annualMax: 100, sampleHalf: 82, sampleAnnual: 85 },
+                { id: 'bangla2', name: 'বাংলা ২য় পত্র', halfMax: 100, annualMax: 100, sampleHalf: 80, sampleAnnual: 83 },
+                { id: 'english1', name: 'ইংরেজি ১ম পত্র', halfMax: 100, annualMax: 100, sampleHalf: 78, sampleAnnual: 82 },
+                { id: 'english2', name: 'ইংরেজি ২য় পত্র', halfMax: 100, annualMax: 100, sampleHalf: 76, sampleAnnual: 80 },
+                { id: 'math', name: 'সাধারণ গণিত', halfMax: 100, annualMax: 100, sampleHalf: 86, sampleAnnual: 90 },
+                { id: 'religion', name: 'ধর্ম ও নৈতিক শিক্ষা', halfMax: 100, annualMax: 100, sampleHalf: 88, sampleAnnual: 92 },
+                { id: 'ict', name: 'তথ্য ও যোগাযোগ প্রযুক্তি', halfMax: 50, annualMax: 50, sampleHalf: 44, sampleAnnual: 47 },
+                { id: 'physics', name: 'পদার্থবিজ্ঞান', halfMax: 100, annualMax: 100, sampleHalf: 84, sampleAnnual: 88 },
+                { id: 'chemistry', name: 'রসায়ন', halfMax: 100, annualMax: 100, sampleHalf: 82, sampleAnnual: 86 },
+                { id: 'biology', name: 'জীববিজ্ঞান', halfMax: 100, annualMax: 100, sampleHalf: 85, sampleAnnual: 89 },
+                { id: 'bgs', name: 'বাংলাদেশ ও বিশ্বপরিচয়', halfMax: 100, annualMax: 100, sampleHalf: 81, sampleAnnual: 85 },
+                { id: 'opt_sci', name: 'ঐচ্ছিক বিষয়: উচ্চতর গণিত / কৃষিশিক্ষা', halfMax: 100, annualMax: 100, isOptional: true, sampleHalf: 88, sampleAnnual: 92 }
+            ],
+            '9_10_humanities': [
+                { id: 'bangla1', name: 'বাংলা ১ম পত্র', halfMax: 100, annualMax: 100, sampleHalf: 81, sampleAnnual: 84 },
+                { id: 'bangla2', name: 'বাংলা ২য় পত্র', halfMax: 100, annualMax: 100, sampleHalf: 79, sampleAnnual: 82 },
+                { id: 'english1', name: 'ইংরেজি ১ম পত্র', halfMax: 100, annualMax: 100, sampleHalf: 76, sampleAnnual: 80 },
+                { id: 'english2', name: 'ইংরেজি ২য় পত্র', halfMax: 100, annualMax: 100, sampleHalf: 75, sampleAnnual: 78 },
+                { id: 'math', name: 'সাধারণ গণিত', halfMax: 100, annualMax: 100, sampleHalf: 78, sampleAnnual: 82 },
+                { id: 'religion', name: 'ধর্ম ও নৈতিক শিক্ষা', halfMax: 100, annualMax: 100, sampleHalf: 87, sampleAnnual: 90 },
+                { id: 'ict', name: 'তথ্য ও যোগাযোগ প্রযুক্তি', halfMax: 50, annualMax: 50, sampleHalf: 43, sampleAnnual: 46 },
+                { id: 'history', name: 'বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা', halfMax: 100, annualMax: 100, sampleHalf: 82, sampleAnnual: 86 },
+                { id: 'geography', name: 'ভূগোল ও পরিবেশ', halfMax: 100, annualMax: 100, sampleHalf: 84, sampleAnnual: 87 },
+                { id: 'civics', name: 'পৌরনীতি ও নাগরিকতা', halfMax: 100, annualMax: 100, sampleHalf: 83, sampleAnnual: 86 },
+                { id: 'gen_science', name: 'সাধারণ বিজ্ঞান', halfMax: 100, annualMax: 100, sampleHalf: 80, sampleAnnual: 84 },
+                { id: 'opt_hum', name: 'ঐচ্ছিক বিষয়: অর্থনীতি / কৃষিশিক্ষা / গার্হস্থ্য বিজ্ঞান', halfMax: 100, annualMax: 100, isOptional: true, sampleHalf: 86, sampleAnnual: 90 }
+            ],
+            '9_10_business': [
+                { id: 'bangla1', name: 'বাংলা ১ম পত্র', halfMax: 100, annualMax: 100, sampleHalf: 81, sampleAnnual: 85 },
+                { id: 'bangla2', name: 'বাংলা ২য় পত্র', halfMax: 100, annualMax: 100, sampleHalf: 79, sampleAnnual: 83 },
+                { id: 'english1', name: 'ইংরেজি ১ম পত্র', halfMax: 100, annualMax: 100, sampleHalf: 77, sampleAnnual: 81 },
+                { id: 'english2', name: 'ইংরেজি ২য় পত্র', halfMax: 100, annualMax: 100, sampleHalf: 76, sampleAnnual: 80 },
+                { id: 'math', name: 'সাধারণ গণিত', halfMax: 100, annualMax: 100, sampleHalf: 82, sampleAnnual: 86 },
+                { id: 'religion', name: 'ধর্ম ও নৈতিক শিক্ষা', halfMax: 100, annualMax: 100, sampleHalf: 88, sampleAnnual: 91 },
+                { id: 'ict', name: 'তথ্য ও যোগাযোগ প্রযুক্তি', halfMax: 50, annualMax: 50, sampleHalf: 43, sampleAnnual: 46 },
+                { id: 'accounting', name: 'হিসাববিজ্ঞান', halfMax: 100, annualMax: 100, sampleHalf: 85, sampleAnnual: 89 },
+                { id: 'business_ent', name: 'ব্যবসায় উদ্যোগ', halfMax: 100, annualMax: 100, sampleHalf: 83, sampleAnnual: 87 },
+                { id: 'finance', name: 'ফিন্যান্স ও ব্যাংকিং', halfMax: 100, annualMax: 100, sampleHalf: 84, sampleAnnual: 88 },
+                { id: 'gen_science', name: 'সাধারণ বিজ্ঞান', halfMax: 100, annualMax: 100, sampleHalf: 80, sampleAnnual: 83 },
+                { id: 'opt_bus', name: 'ঐচ্ছিক বিষয়: কৃষিশিক্ষা / গার্হস্থ্য বিজ্ঞান', halfMax: 100, annualMax: 100, isOptional: true, sampleHalf: 87, sampleAnnual: 90 }
+            ]
+        };
+
+        // ==========================================
+        // ২. মাদ্রাসা শিক্ষা বোর্ড সিলেবাস
+        // ==========================================
+        const MADRASA_CURRICULUM = {
+            '1_2': [
+                { id: 'bangla', name: 'বাংলা', halfMax: 100, annualMax: 100, sampleHalf: 85, sampleAnnual: 89 },
+                { id: 'english', name: 'ইংরেজি', halfMax: 100, annualMax: 100, sampleHalf: 80, sampleAnnual: 84 },
+                { id: 'math', name: 'গণিত', halfMax: 100, annualMax: 100, sampleHalf: 86, sampleAnnual: 90 },
+                { id: 'quran', name: 'কুরআন মাজিদ ও তাজভিদ', halfMax: 100, annualMax: 100, sampleHalf: 92, sampleAnnual: 95 },
+                { id: 'aqaid', name: 'আকাঈদ ও ফিকহ', halfMax: 100, annualMax: 100, sampleHalf: 88, sampleAnnual: 91 },
+                { id: 'arabic_durus', name: 'আদ-দুরুসুল আরাবিয়্যাহ', halfMax: 100, annualMax: 100, sampleHalf: 86, sampleAnnual: 90 }
+            ],
+            '3_5': [
+                { id: 'bangla', name: 'বাংলা', halfMax: 100, annualMax: 100, sampleHalf: 84, sampleAnnual: 87 },
+                { id: 'english', name: 'ইংরেজি', halfMax: 100, annualMax: 100, sampleHalf: 79, sampleAnnual: 83 },
+                { id: 'math', name: 'গণিত', halfMax: 100, annualMax: 100, sampleHalf: 85, sampleAnnual: 88 },
+                { id: 'quran', name: 'কুরআন মাজিদ ও তাজভিদ', halfMax: 100, annualMax: 100, sampleHalf: 90, sampleAnnual: 94 },
+                { id: 'aqaid', name: 'আকাঈদ ও ফিকহ', halfMax: 100, annualMax: 100, sampleHalf: 87, sampleAnnual: 90 },
+                { id: 'arabic_durus', name: 'আদ-দুরুসুল আরাবিয়্যাহ', halfMax: 100, annualMax: 100, sampleHalf: 85, sampleAnnual: 88 },
+                { id: 'env_sci', name: 'পরিবেশ পরিচিতি / বিজ্ঞান ও সমাজ', halfMax: 100, annualMax: 100, sampleHalf: 82, sampleAnnual: 86 }
+            ],
+            // ৪র্থ শ্রেণি: আপনার নির্ধারিত বিশেষ কাঠামো (অর্ধবার্ষিক ৮০০ + বার্ষিক ৮৫০ = ১৬৫০)
+            '4': [
+                { id: 'bangla', name: 'বাংলা', halfMax: 100, annualMax: 100, sampleHalf: 82, sampleAnnual: 86 },
+                { id: 'english', name: 'ইংরেজি', halfMax: 100, annualMax: 100, sampleHalf: 76, sampleAnnual: 80 },
+                { id: 'math', name: 'অংক', halfMax: 100, annualMax: 100, sampleHalf: 85, sampleAnnual: 89 },
+                { id: 'arabic', name: 'আরবি', halfMax: 100, annualMax: 100, sampleHalf: 90, sampleAnnual: 94 },
+                { id: 'arabic_grammar', name: 'আরবি ব্যাকরণ', halfMax: 100, annualMax: 100, sampleHalf: 84, sampleAnnual: 86 },
+                { id: 'urdu', name: 'উর্দু', halfMax: 100, annualMax: 100, sampleHalf: 78, sampleAnnual: 82 },
+                { id: 'diniyat', name: 'দ্বিনিয়াত', halfMax: 100, annualMax: 100, sampleHalf: 88, sampleAnnual: 90 },
+                { id: 'quran', name: 'কুরআন', halfMax: 100, annualMax: 100, sampleHalf: 92, sampleAnnual: 96 },
+                { id: 'akhlaq', name: 'আখলাক', halfMax: 0, annualMax: 50, sampleHalf: 0, sampleAnnual: 44 }
+            ],
+            '6_7_8': [
+                { id: 'quran', name: 'কুরআন মাজিদ ও তাজভিদ', halfMax: 100, annualMax: 100, sampleHalf: 88, sampleAnnual: 92 },
+                { id: 'aqaid', name: 'আকাঈদ ও ফিকহ', halfMax: 100, annualMax: 100, sampleHalf: 85, sampleAnnual: 88 },
+                { id: 'arabic1', name: 'আল-লুগাতুল আরাবিয়্যাতুল ইত্তিসালিয়্যাহ', halfMax: 100, annualMax: 100, sampleHalf: 82, sampleAnnual: 85 },
+                { id: 'arabic2', name: 'কাওয়াইদুল লুগাতিল আরাবিয়্যাহ', halfMax: 100, annualMax: 100, sampleHalf: 80, sampleAnnual: 84 },
+                { id: 'bangla', name: 'বাংলা', halfMax: 100, annualMax: 100, sampleHalf: 82, sampleAnnual: 85 },
+                { id: 'english', name: 'ইংরেজি', halfMax: 100, annualMax: 100, sampleHalf: 77, sampleAnnual: 81 },
+                { id: 'math', name: 'গণিত', halfMax: 100, annualMax: 100, sampleHalf: 84, sampleAnnual: 88 },
+                { id: 'science', name: 'বিজ্ঞান', halfMax: 100, annualMax: 100, sampleHalf: 82, sampleAnnual: 86 },
+                { id: 'bgs', name: 'বাংলাদেশ ও বিশ্বপরিচয়', halfMax: 100, annualMax: 100, sampleHalf: 81, sampleAnnual: 84 },
+                { id: 'ict', name: 'তথ্য ও যোগাযোগ প্রযুক্তি', halfMax: 50, annualMax: 50, sampleHalf: 43, sampleAnnual: 46 },
+                { id: 'pe', name: 'শারীরিক শিক্ষা ও স্বাস্থ্য', halfMax: 50, annualMax: 50, sampleHalf: 44, sampleAnnual: 47 }
+            ],
+            '9_10_general': [
+                { id: 'quran', name: 'কুরআন মাজিদ ও তাজভিদ', halfMax: 100, annualMax: 100, sampleHalf: 88, sampleAnnual: 92 },
+                { id: 'hadith', name: 'হাদিস শরীফ', halfMax: 100, annualMax: 100, sampleHalf: 85, sampleAnnual: 89 },
+                { id: 'aqaid', name: 'আকাঈদ ও ফিকহ', halfMax: 100, annualMax: 100, sampleHalf: 84, sampleAnnual: 87 },
+                { id: 'arabic1', name: 'আরবি ১ম পত্র', halfMax: 100, annualMax: 100, sampleHalf: 82, sampleAnnual: 85 },
+                { id: 'arabic2', name: 'আরবি ২য় পত্র', halfMax: 100, annualMax: 100, sampleHalf: 80, sampleAnnual: 84 },
+                { id: 'bangla', name: 'বাংলা ১ম ও ২য়', halfMax: 200, annualMax: 200, sampleHalf: 162, sampleAnnual: 168 },
+                { id: 'english', name: 'ইংরেজি ১ম ও ২য়', halfMax: 200, annualMax: 200, sampleHalf: 154, sampleAnnual: 162 },
+                { id: 'math', name: 'গণিত', halfMax: 100, annualMax: 100, sampleHalf: 82, sampleAnnual: 86 },
+                { id: 'history', name: 'ইসলামের ইতিহাস', halfMax: 100, annualMax: 100, sampleHalf: 84, sampleAnnual: 87 },
+                { id: 'ict', name: 'তথ্য ও যোগাযোগ প্রযুক্তি', halfMax: 50, annualMax: 50, sampleHalf: 44, sampleAnnual: 47 },
+                { id: 'opt_gen', name: 'ঐচ্ছিক বিষয়: কৃষিশিক্ষা / গার্হস্থ্য বিজ্ঞান / উচ্চতর গণিত', halfMax: 100, annualMax: 100, isOptional: true, sampleHalf: 88, sampleAnnual: 92 }
+            ],
+            '9_10_science': [
+                { id: 'quran', name: 'কুরআন মাজিদ ও তাজভিদ', halfMax: 100, annualMax: 100, sampleHalf: 88, sampleAnnual: 92 },
+                { id: 'hadith', name: 'হাদিস শরীফ', halfMax: 100, annualMax: 100, sampleHalf: 85, sampleAnnual: 88 },
+                { id: 'aqaid', name: 'আকাঈদ ও ফিকহ', halfMax: 100, annualMax: 100, sampleHalf: 84, sampleAnnual: 87 },
+                { id: 'arabic1', name: 'আরবি ১ম পত্র', halfMax: 100, annualMax: 100, sampleHalf: 82, sampleAnnual: 85 },
+                { id: 'arabic2', name: 'আরবি ২য় পত্র', halfMax: 100, annualMax: 100, sampleHalf: 80, sampleAnnual: 83 },
+                { id: 'bangla', name: 'বাংলা ১ম ও ২য়', halfMax: 200, annualMax: 200, sampleHalf: 164, sampleAnnual: 170 },
+                { id: 'english', name: 'ইংরেজি ১ম ও ২য়', halfMax: 200, annualMax: 200, sampleHalf: 158, sampleAnnual: 164 },
+                { id: 'math', name: 'গণিত', halfMax: 100, annualMax: 100, sampleHalf: 86, sampleAnnual: 90 },
+                { id: 'physics', name: 'পদার্থবিজ্ঞান', halfMax: 100, annualMax: 100, sampleHalf: 83, sampleAnnual: 87 },
+                { id: 'chemistry', name: 'রসায়ন', halfMax: 100, annualMax: 100, sampleHalf: 81, sampleAnnual: 85 },
+                { id: 'ict', name: 'তথ্য ও যোগাযোগ প্রযুক্তি', halfMax: 50, annualMax: 50, sampleHalf: 44, sampleAnnual: 47 },
+                { id: 'opt_sci', name: 'ঐচ্ছিক বিষয়: জীববিজ্ঞান / উচ্চতর গণিত', halfMax: 100, annualMax: 100, isOptional: true, sampleHalf: 86, sampleAnnual: 90 }
+            ]
+        };
+
+        // অ্যাপ্লিকেশন স্টেট (ডিফল্ট: মাদ্রাসা শিক্ষা বোর্ড, ৪র্থ শ্রেণি, সমন্বিত মোড)
+        let selectedBoard = 'madrasa'; // 'general' | 'madrasa'
+        let selectedClass = '4';       // '1' .. '10'
+        let selectedGroup = 'science'; // সাধারণ বোর্ড: 'science'|'humanities'|'business', মাদ্রাসা: 'general'|'science'
+        let examMode = 'combined';     // 'half' | 'annual' | 'combined'
+        let marksData = {};
+
+        function getSubjectsList() {
+            if (selectedBoard === 'general') {
+                if (selectedClass === '1' || selectedClass === '2') return GENERAL_SCHOOL_CURRICULUM['1_2'];
+                if (selectedClass === '3' || selectedClass === '4' || selectedClass === '5') return GENERAL_SCHOOL_CURRICULUM['3_4_5'];
+                if (selectedClass === '6' || selectedClass === '7' || selectedClass === '8') return GENERAL_SCHOOL_CURRICULUM['6_7_8'];
+                if (selectedClass === '9' || selectedClass === '10') {
+                    const grp = ['science', 'humanities', 'business'].includes(selectedGroup) ? selectedGroup : 'science';
+                    return GENERAL_SCHOOL_CURRICULUM[`9_10_${grp}`];
+                }
+            } else {
+                if (selectedClass === '1' || selectedClass === '2') return MADRASA_CURRICULUM['1_2'];
+                if (selectedClass === '3' || selectedClass === '5') return MADRASA_CURRICULUM['3_5'];
+                if (selectedClass === '4') return MADRASA_CURRICULUM['4'];
+                if (selectedClass === '6' || selectedClass === '7' || selectedClass === '8') return MADRASA_CURRICULUM['6_7_8'];
+                if (selectedClass === '9' || selectedClass === '10') {
+                    const grp = ['general', 'science'].includes(selectedGroup) ? selectedGroup : 'general';
+                    return MADRASA_CURRICULUM[`9_10_${grp}`];
+                }
+            }
+            return [];
+        }
+
+        function getConfigKey() {
+            const grp = (selectedClass === '9' || selectedClass === '10') ? `_${selectedGroup}` : '';
+            return `${selectedBoard}_class_${selectedClass}${grp}`;
+        }
+
+        function ensureCurrentState() {
+            const key = getConfigKey();
+            if (!marksData[key]) {
+                marksData[key] = {};
+            }
+            const subjects = getSubjectsList();
+            subjects.forEach(sub => {
+                if (!marksData[key][sub.id]) {
+                    marksData[key][sub.id] = {
+                        halfMarks: '',
+                        annualMarks: '',
+                        halfValid: true,
+                        annualValid: true,
+                        total: null,
+                        maxTotal: 0,
+                        grade: '',
+                        gp: null
+                    };
+                }
+            });
+            return marksData[key];
+        }
+
+        function toBanglaDigits(num) {
+            const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            return num.toString().replace(/\d/g, d => bnDigits[d]);
+        }
+
+        function getGradeFromScore(score, maxScore) {
+            if (maxScore <= 0) return { grade: '', gp: null };
+            const pct = (score / maxScore) * 100;
+            if (pct >= 80 && pct <= 100) return { grade: 'A+', gp: 5.00 };
+            if (pct >= 70 && pct < 80) return { grade: 'A', gp: 4.00 };
+            if (pct >= 60 && pct < 70) return { grade: 'A-', gp: 3.50 };
+            if (pct >= 50 && pct < 60) return { grade: 'B', gp: 3.00 };
+            if (pct >= 40 && pct < 50) return { grade: 'C', gp: 2.00 };
+            if (pct >= 33 && pct < 40) return { grade: 'D', gp: 1.00 };
+            if (pct >= 0 && pct < 33) return { grade: 'F', gp: 0.00 };
+            return { grade: '', gp: null };
+        }
+
+        function getOverallLetterGrade(gpa, hasFailed) {
+            if (hasFailed || gpa < 1.00) return 'F (অকৃতকার্য)';
+            if (gpa === 5.00) return 'A+';
+            if (gpa >= 4.00) return 'A';
+            if (gpa >= 3.50) return 'A-';
+            if (gpa >= 3.00) return 'B';
+            if (gpa >= 2.00) return 'C';
+            if (gpa >= 1.00) return 'D';
+            return 'F';
+        }
+
+        function getBadgeClasses(grade) {
+            switch (grade) {
+                case 'A+': return 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-700';
+                case 'A':  return 'bg-teal-100 text-teal-800 border-teal-300 dark:bg-teal-950 dark:text-teal-300 dark:border-teal-700';
+                case 'A-': return 'bg-sky-100 text-sky-800 border-sky-300 dark:bg-sky-950 dark:text-sky-300 dark:border-sky-700';
+                case 'B':  return 'bg-indigo-100 text-indigo-800 border-indigo-300 dark:bg-indigo-950 dark:text-indigo-300 dark:border-indigo-700';
+                case 'C':  return 'bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-700';
+                case 'D':  return 'bg-orange-100 text-orange-800 border-orange-300 dark:bg-orange-950 dark:text-orange-300 dark:border-orange-700';
+                case 'F':  return 'bg-rose-100 text-rose-800 border-rose-400 dark:bg-rose-950 dark:text-rose-300 dark:border-rose-700';
+                default:   return 'bg-slate-100 text-slate-500 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700';
+            }
+        }
+
+        function evaluateSubject(sub, st) {
+            if (examMode === 'half') {
+                if (sub.halfMax === 0) {
+                    st.total = null;
+                    st.maxTotal = 0;
+                    st.grade = '';
+                    st.gp = null;
+                    return;
+                }
+                st.maxTotal = sub.halfMax;
+                if (st.halfMarks === '' || !st.halfValid) {
+                    st.total = null;
+                    st.grade = '';
+                    st.gp = null;
+                } else {
+                    st.total = Math.round(parseFloat(st.halfMarks) * 100) / 100;
+                    const res = getGradeFromScore(st.total, st.maxTotal);
+                    st.grade = res.grade;
+                    st.gp = res.gp;
+                }
+            } else if (examMode === 'annual') {
+                st.maxTotal = sub.annualMax;
+                if (st.annualMarks === '' || !st.annualValid) {
+                    st.total = null;
+                    st.grade = '';
+                    st.gp = null;
+                } else {
+                    st.total = Math.round(parseFloat(st.annualMarks) * 100) / 100;
+                    const res = getGradeFromScore(st.total, st.maxTotal);
+                    st.grade = res.grade;
+                    st.gp = res.gp;
+                }
+            } else {
+                // সমন্বিত মোড (অর্ধবার্ষিক + বার্ষিক)
+                st.maxTotal = sub.halfMax + sub.annualMax;
+                if (sub.halfMax === 0) {
+                    if (st.annualMarks === '' || !st.annualValid) {
+                        st.total = null;
+                        st.grade = '';
+                        st.gp = null;
+                    } else {
+                        st.total = Math.round(parseFloat(st.annualMarks) * 100) / 100;
+                        const res = getGradeFromScore(st.total, st.maxTotal);
+                        st.grade = res.grade;
+                        st.gp = res.gp;
+                    }
+                } else {
+                    const hasH = st.halfMarks !== '';
+                    const hasA = st.annualMarks !== '';
+                    if ((!hasH && !hasA) || !st.halfValid || !st.annualValid) {
+                        st.total = null;
+                        st.grade = '';
+                        st.gp = null;
+                    } else {
+                        const hVal = hasH ? parseFloat(st.halfMarks) : 0;
+                        const aVal = hasA ? parseFloat(st.annualMarks) : 0;
+                        st.total = Math.round((hVal + aVal) * 100) / 100;
+                        const res = getGradeFromScore(st.total, st.maxTotal);
+                        st.grade = res.grade;
+                        st.gp = res.gp;
+                    }
+                }
+            }
+        }
+
+        // বোর্ড অনুযায়ী থিম ও UI আপডেট করা
+        function applyBoardTheme() {
+            const isMadrasa = selectedBoard === 'madrasa';
+            const header = document.getElementById('main-header');
+            const generalBtn = document.getElementById('board-general-btn');
+            const madrasaBtn = document.getElementById('board-madrasa-btn');
+            const accentDot = document.getElementById('accent-dot');
+            const levelTag = document.getElementById('level-tag');
+            const infoBanner = document.getElementById('class-info-banner');
+            const grandCard = document.getElementById('grand-total-card');
+            const grandLabel = document.getElementById('grand-total-label');
+            const grandVal = document.getElementById('grand-total');
+            const copyBtn = document.getElementById('copy-btn');
+
+            if (isMadrasa) {
+                // Royal Indigo + Emerald-Gold Accent Theme
+                header.className = 'bg-gradient-to-r from-indigo-900 via-indigo-800 to-emerald-900 dark:from-slate-900 dark:via-indigo-950 dark:to-emerald-950 text-white shadow-lg border-b border-amber-400/20 sticky top-0 z-30 smooth-transition';
+                madrasaBtn.className = 'py-3.5 px-4 rounded-2xl text-sm sm:text-base font-extrabold smooth-transition flex items-center justify-center gap-2.5 bg-gradient-to-r from-indigo-700 to-emerald-800 text-white shadow-md border-2 border-amber-400/60';
+                generalBtn.className = 'py-3.5 px-4 rounded-2xl text-sm sm:text-base font-extrabold smooth-transition flex items-center justify-center gap-2.5 border-2 border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800';
+                accentDot.className = 'w-2.5 h-2.5 rounded-full bg-indigo-600';
+                levelTag.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300';
+                infoBanner.className = 'text-xs sm:text-sm font-bold text-indigo-950 dark:text-indigo-200 bg-indigo-50 dark:bg-indigo-950/70 px-3.5 py-2 rounded-xl border border-indigo-200 dark:border-indigo-800/70 smooth-transition';
+                grandCard.className = 'p-4 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/40 border-2 border-indigo-200 dark:border-indigo-800/70 flex items-center justify-between smooth-transition';
+                grandLabel.className = 'text-xs font-bold text-indigo-950 dark:text-indigo-200';
+                grandVal.className = 'font-num text-2xl sm:text-3xl font-extrabold text-indigo-800 dark:text-indigo-300';
+                copyBtn.className = 'w-full py-3.5 px-4 rounded-2xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-base shadow-lg shadow-indigo-600/25 smooth-transition active:scale-95 flex items-center justify-center gap-2';
+            } else {
+                // Emerald / Teal Theme for Bangladesh Education Board
+                header.className = 'bg-gradient-to-r from-emerald-800 via-teal-800 to-emerald-900 dark:from-slate-900 dark:via-emerald-950 dark:to-teal-950 text-white shadow-lg border-b border-emerald-400/20 sticky top-0 z-30 smooth-transition';
+                generalBtn.className = 'py-3.5 px-4 rounded-2xl text-sm sm:text-base font-extrabold smooth-transition flex items-center justify-center gap-2.5 bg-gradient-to-r from-emerald-600 to-teal-700 text-white shadow-md border-2 border-emerald-300/60';
+                madrasaBtn.className = 'py-3.5 px-4 rounded-2xl text-sm sm:text-base font-extrabold smooth-transition flex items-center justify-center gap-2.5 border-2 border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800';
+                accentDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-600';
+                levelTag.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+                infoBanner.className = 'text-xs sm:text-sm font-bold text-emerald-950 dark:text-emerald-200 bg-emerald-50 dark:bg-emerald-950/70 px-3.5 py-2 rounded-xl border border-emerald-200 dark:border-emerald-800/70 smooth-transition';
+                grandCard.className = 'p-4 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border-2 border-emerald-200 dark:border-emerald-800/70 flex items-center justify-between smooth-transition';
+                grandLabel.className = 'text-xs font-bold text-emerald-950 dark:text-emerald-200';
+                grandVal.className = 'font-num text-2xl sm:text-3xl font-extrabold text-emerald-700 dark:text-emerald-300';
+                copyBtn.className = 'w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow-lg shadow-emerald-600/25 smooth-transition active:scale-95 flex items-center justify-center gap-2';
+            }
+        }
+
+        function renderClassTabs() {
+            const container = document.getElementById('class-tabs');
+            container.innerHTML = '';
+            const activeBg = selectedBoard === 'madrasa'
+                ? 'bg-indigo-700 text-white border-indigo-700 shadow-md shadow-indigo-600/20'
+                : 'bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-600/20';
+
+            CLASSES_META.forEach(cls => {
+                const isActive = cls.id === selectedClass;
+                const btn = document.createElement('button');
+                btn.className = `px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 smooth-transition border ${
+                    isActive
+                        ? activeBg
+                        : 'bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500'
+                }`;
+                btn.innerText = cls.name;
+                btn.addEventListener('click', () => {
+                    selectedClass = cls.id;
+                    updateSelectorsUI();
+                    renderSubjects();
+                    updateOverallSummary();
+                });
+                container.appendChild(btn);
+            });
+        }
+
+        function renderGroupButtons() {
+            const container = document.getElementById('group-buttons-container');
+            container.innerHTML = '';
+
+            const groups = selectedBoard === 'general'
+                ? [
+                    { id: 'science', label: 'বিজ্ঞান বিভাগ' },
+                    { id: 'humanities', label: 'মানবিক বিভাগ' },
+                    { id: 'business', label: 'ব্যবসায় শিক্ষা' }
+                ]
+                : [
+                    { id: 'general', label: 'সাধারণ বিভাগ' },
+                    { id: 'science', label: 'বিজ্ঞান বিভাগ' }
+                ];
+
+            if (!groups.some(g => g.id === selectedGroup)) {
+                selectedGroup = groups[0].id;
+            }
+
+            container.className = `grid ${groups.length === 3 ? 'grid-cols-3' : 'grid-cols-2'} bg-slate-100 dark:bg-slate-800 p-1 rounded-xl gap-1`;
+            const activeBg = selectedBoard === 'madrasa' ? 'bg-indigo-700 text-white shadow-sm' : 'bg-emerald-600 text-white shadow-sm';
+
+            groups.forEach(g => {
+                const isActive = g.id === selectedGroup;
+                const btn = document.createElement('button');
+                btn.className = `py-2 px-2 rounded-lg text-xs sm:text-sm font-bold smooth-transition ${
+                    isActive ? activeBg : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                }`;
+                btn.innerText = g.label;
+                btn.addEventListener('click', () => {
+                    selectedGroup = g.id;
+                    updateSelectorsUI();
+                    renderSubjects();
+                    updateOverallSummary();
+                });
+                container.appendChild(btn);
+            });
+        }
+
+        function updateSelectorsUI() {
+            applyBoardTheme();
+            renderClassTabs();
+
+            const clsMeta = CLASSES_META.find(c => c.id === selectedClass);
+            document.getElementById('level-tag').innerText = selectedBoard === 'madrasa' ? clsMeta.madrasaLevel : clsMeta.generalLevel;
+
+            const isSenior = (selectedClass === '9' || selectedClass === '10');
+            const groupWrapper = document.getElementById('group-selector-wrapper');
+            const modeWrapper = document.getElementById('exam-mode-wrapper');
+
+            if (isSenior) {
+                groupWrapper.classList.remove('hidden');
+                modeWrapper.className = 'md:col-span-6';
+                renderGroupButtons();
+            } else {
+                groupWrapper.classList.add('hidden');
+                modeWrapper.className = 'md:col-span-12';
+            }
+
+            const activeModeBg = selectedBoard === 'madrasa' ? 'bg-indigo-700 text-white shadow-sm' : 'bg-emerald-600 text-white shadow-sm';
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                const active = btn.dataset.mode === examMode;
+                btn.className = active
+                    ? `mode-btn py-2 px-2 sm:px-3 rounded-lg text-xs sm:text-sm font-bold ${activeModeBg} smooth-transition`
+                    : 'mode-btn py-2 px-2 sm:px-3 rounded-lg text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white smooth-transition';
+            });
+
+            const subjects = getSubjectsList();
+            let totalMax = 0;
+            subjects.forEach(s => {
+                if (examMode === 'half') totalMax += s.halfMax;
+                else if (examMode === 'annual') totalMax += s.annualMax;
+                else totalMax += (s.halfMax + s.annualMax);
+            });
+
+            const boardName = selectedBoard === 'madrasa' ? 'মাদ্রাসা শিক্ষা বোর্ড' : 'বাংলাদেশ শিক্ষা বোর্ড';
+            const modeName = examMode === 'half' ? 'অর্ধবার্ষিক' : examMode === 'annual' ? 'বার্ষিক' : 'সমন্বিত (অর্ধ + বার্ষিক)';
+            
+            let grpName = '';
+            if (isSenior) {
+                const grpMap = {
+                    science: 'বিজ্ঞান বিভাগ',
+                    humanities: 'মানবিক বিভাগ',
+                    business: 'ব্যবসায় শিক্ষা বিভাগ',
+                    general: 'সাধারণ বিভাগ'
+                };
+                grpName = ` (${grpMap[selectedGroup]})`;
+            }
+
+            document.getElementById('class-info-banner').innerText = `${boardName} • ${clsMeta.name}${grpName} • ${modeName} পূর্ণমান: ${toBanglaDigits(totalMax)} নম্বর`;
+        }
+
+        function renderSubjects() {
+            const container = document.getElementById('subjects-container');
+            container.innerHTML = '';
+
+            const stateObj = ensureCurrentState();
+            const subjects = getSubjectsList();
+            const numBadgeStyle = selectedBoard === 'madrasa'
+                ? 'bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800'
+                : 'bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800';
+
+            subjects.forEach((sub, idx) => {
+                const st = stateObj[sub.id];
+                evaluateSubject(sub, st);
+
+                const isFailed = st.grade === 'F' && !sub.isOptional;
+                const isInvalid = (examMode !== 'annual' && !st.halfValid) || (examMode !== 'half' && !st.annualValid);
+
+                const card = document.createElement('div');
+                card.id = `card-${sub.id}`;
+                card.className = `bg-white dark:bg-slate-900 rounded-2xl p-4 border-2 shadow-sm smooth-transition ${
+                    isInvalid
+                        ? 'border-rose-500 dark:border-rose-600'
+                        : isFailed
+                            ? 'border-rose-400 dark:border-rose-700 bg-rose-50/30 dark:bg-rose-950/20'
+                            : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+                }`;
+
+                let fullMarkBadge = '';
+                if (examMode === 'half') {
+                    fullMarkBadge = sub.halfMax === 0 ? 'অর্ধবার্ষিকে নেই' : `পূর্ণমান: ${toBanglaDigits(sub.halfMax)}`;
+                } else if (examMode === 'annual') {
+                    fullMarkBadge = `পূর্ণমান: ${toBanglaDigits(sub.annualMax)}`;
+                } else {
+                    fullMarkBadge = sub.halfMax === 0
+                        ? `পূর্ণমান: ${toBanglaDigits(sub.annualMax)} (শুধু বার্ষিক)`
+                        : `পূর্ণমান: ${toBanglaDigits(sub.halfMax + sub.annualMax)}`;
+                }
+
+                const optionalTag = sub.isOptional
+                    ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300">ঐচ্ছিক (৪র্থ বিষয়)</span>`
+                    : '';
+
+                const headerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-xl ${numBadgeStyle} font-num font-bold text-sm flex items-center justify-center shrink-0 border">
+                                ${idx + 1}
+                            </span>
+                            <div>
+                                <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base leading-snug">${sub.name}</h3>
+                                <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                                    <span class="inline-block text-xs font-semibold px-2 py-0.5 rounded-md ${
+                                        sub.halfMax === 0 || sub.annualMax === 50
+                                            ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300'
+                                            : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                                    }">
+                                        ${fullMarkBadge}
+                                    </span>
+                                    ${optionalTag}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- বিষয়ভিত্তিক মোট নম্বর ও গ্রেড ব্যাজ -->
+                        <div class="flex items-center gap-2">
+                            <div class="text-right px-2.5 py-1 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+                                <span class="block text-[10px] font-semibold text-slate-500 dark:text-slate-400">প্রাপ্ত নম্বর</span>
+                                <span id="sub-total-${sub.id}" class="font-num text-sm sm:text-base font-extrabold text-slate-800 dark:text-white">
+                                    ${st.total !== null ? st.total : '0'}<span class="text-xs font-normal text-slate-400">/${st.maxTotal}</span>
+                                </span>
+                            </div>
+                            <div id="badge-${sub.id}" class="font-num px-3 py-2 rounded-xl border-2 text-xs sm:text-sm font-extrabold min-w-[88px] text-center ${getBadgeClasses(st.grade)} smooth-transition">
+                                ${st.grade ? `${st.grade} (${st.gp.toFixed(2)})` : 'গ্রেড —'}
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                let inputsHTML = '';
+                if (examMode === 'combined') {
+                    const halfBox = sub.halfMax > 0 ? `
+                        <div>
+                            <label class="block text-xs font-bold text-sky-800 dark:text-sky-300 mb-1.5">
+                                অর্ধবার্ষিক (${toBanglaDigits(sub.halfMax)})
+                            </label>
+                            <div class="relative">
+                                <input 
+                                    type="number" 
+                                    inputmode="numeric"
+                                    min="0" 
+                                    max="${sub.halfMax}" 
+                                    step="any"
+                                    data-id="${sub.id}"
+                                    data-term="half"
+                                    value="${st.halfMarks}"
+                                    placeholder="০ - ${toBanglaDigits(sub.halfMax)}"
+                                    aria-label="${sub.name} অর্ধবার্ষিক নম্বর"
+                                    class="exam-input font-num w-full h-12 pl-3 pr-11 text-center text-lg font-extrabold rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 border-2 ${
+                                        !st.halfValid 
+                                            ? 'border-rose-500 focus:ring-rose-500' 
+                                            : 'border-slate-300 dark:border-slate-600 focus:border-sky-600 dark:focus:border-sky-400'
+                                    } focus:outline-none focus:ring-4 focus:ring-sky-500/20 shadow-inner smooth-transition"
+                                />
+                                <span class="font-num absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400 dark:text-slate-500 pointer-events-none select-none">/${sub.halfMax}</span>
+                            </div>
+                            <p id="err-half-${sub.id}" class="${st.halfValid ? 'hidden' : ''} text-[11px] font-bold text-rose-600 dark:text-rose-400 text-center mt-1">
+                                ০ থেকে ${toBanglaDigits(sub.halfMax)} দিন
+                            </p>
+                        </div>
+                    ` : `
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 dark:text-slate-500 mb-1.5">
+                                অর্ধবার্ষিক
+                            </label>
+                            <div class="w-full h-12 px-3 rounded-xl bg-slate-100 dark:bg-slate-800/50 border-2 border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 select-none">
+                                অর্ধবার্ষিকে নেই
+                            </div>
+                        </div>
+                    `;
+
+                    const annualBox = `
+                        <div>
+                            <label class="block text-xs font-bold text-teal-800 dark:text-teal-300 mb-1.5">
+                                বার্ষিক (${toBanglaDigits(sub.annualMax)})
+                            </label>
+                            <div class="relative">
+                                <input 
+                                    type="number" 
+                                    inputmode="numeric"
+                                    min="0" 
+                                    max="${sub.annualMax}" 
+                                    step="any"
+                                    data-id="${sub.id}"
+                                    data-term="annual"
+                                    value="${st.annualMarks}"
+                                    placeholder="০ - ${toBanglaDigits(sub.annualMax)}"
+                                    aria-label="${sub.name} বার্ষিক নম্বর"
+                                    class="exam-input font-num w-full h-12 pl-3 pr-11 text-center text-lg font-extrabold rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 border-2 ${
+                                        !st.annualValid 
+                                            ? 'border-rose-500 focus:ring-rose-500' 
+                                            : 'border-slate-300 dark:border-slate-600 focus:border-teal-600 dark:focus:border-teal-400'
+                                    } focus:outline-none focus:ring-4 focus:ring-teal-500/20 shadow-inner smooth-transition"
+                                />
+                                <span class="font-num absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400 dark:text-slate-500 pointer-events-none select-none">/${sub.annualMax}</span>
+                            </div>
+                            <p id="err-annual-${sub.id}" class="${st.annualValid ? 'hidden' : ''} text-[11px] font-bold text-rose-600 dark:text-rose-400 text-center mt-1">
+                                ০ থেকে ${toBanglaDigits(sub.annualMax)} দিন
+                            </p>
+                        </div>
+                    `;
+
+                    inputsHTML = `<div class="grid grid-cols-2 gap-3 pt-3">${halfBox}${annualBox}</div>`;
+                } else {
+                    const isHalf = examMode === 'half';
+                    const maxVal = isHalf ? sub.halfMax : sub.annualMax;
+                    const curVal = isHalf ? st.halfMarks : st.annualMarks;
+                    const isValid = isHalf ? st.halfValid : st.annualValid;
+
+                    if (maxVal === 0) {
+                        inputsHTML = `
+                            <div class="pt-3">
+                                <div class="w-full h-12 px-3 rounded-xl bg-slate-100 dark:bg-slate-800/50 border-2 border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 select-none">
+                                    অর্ধবার্ষিকে নেই
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        inputsHTML = `
+                            <div class="pt-3">
+                                <div class="flex items-center justify-between gap-3">
+                                    <label class="text-xs sm:text-sm font-bold ${isHalf ? 'text-sky-800 dark:text-sky-300' : 'text-teal-800 dark:text-teal-300'}">
+                                        ${isHalf ? 'অর্ধবার্ষিক প্রাপ্ত নম্বর' : 'বার্ষিক প্রাপ্ত নম্বর'} (${toBanglaDigits(maxVal)}-এর মধ্যে):
+                                    </label>
+                                    <div class="w-36 sm:w-44">
+                                        <div class="relative">
+                                            <input 
+                                                type="number" 
+                                                inputmode="numeric"
+                                                min="0" 
+                                                max="${maxVal}" 
+                                                step="any"
+                                                data-id="${sub.id}"
+                                                data-term="${isHalf ? 'half' : 'annual'}"
+                                                value="${curVal}"
+                                                placeholder="০ - ${toBanglaDigits(maxVal)}"
+                                                aria-label="${sub.name} প্রাপ্ত নম্বর"
+                                                class="exam-input font-num w-full h-12 pl-3 pr-11 text-center text-lg font-extrabold rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 border-2 ${
+                                                    !isValid 
+                                                        ? 'border-rose-500 focus:ring-rose-500' 
+                                                        : 'border-slate-300 dark:border-slate-600 focus:border-indigo-600 dark:focus:border-indigo-400'
+                                                } focus:outline-none focus:ring-4 focus:ring-indigo-500/20 shadow-inner smooth-transition"
+                                            />
+                                            <span class="font-num absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400 dark:text-slate-500 pointer-events-none select-none">/${maxVal}</span>
+                                        </div>
+                                        <p id="err-${isHalf ? 'half' : 'annual'}-${sub.id}" class="${isValid ? 'hidden' : ''} text-[11px] font-bold text-rose-600 dark:text-rose-400 text-center mt-1">
+                                            ০ থেকে ${toBanglaDigits(maxVal)} দিন
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                }
+
+                card.innerHTML = headerHTML + inputsHTML;
+                container.appendChild(card);
+            });
+
+            attachInputEvents();
+        }
+
+        function attachInputEvents() {
+            const stateObj = ensureCurrentState();
+            const subjects = getSubjectsList();
+
+            document.querySelectorAll('.exam-input').forEach(input => {
+                input.addEventListener('input', (e) => {
+                    const id = e.target.dataset.id;
+                    const term = e.target.dataset.term;
+                    const sub = subjects.find(s => s.id === id);
+                    const st = stateObj[id];
+                    const maxVal = term === 'half' ? sub.halfMax : sub.annualMax;
+                    const rawVal = e.target.value;
+
+                    if (rawVal === '') {
+                        if (term === 'half') {
+                            st.halfMarks = '';
+                            st.halfValid = true;
+                        } else {
+                            st.annualMarks = '';
+                            st.annualValid = true;
+                        }
+                    } else {
+                        const numVal = parseFloat(rawVal);
+                        const valid = !isNaN(numVal) && numVal >= 0 && numVal <= maxVal;
+                        if (term === 'half') {
+                            st.halfMarks = rawVal;
+                            st.halfValid = valid;
+                        } else {
+                            st.annualMarks = rawVal;
+                            st.annualValid = valid;
+                        }
+                    }
+
+                    evaluateSubject(sub, st);
+                    updateSingleCardUI(sub, st);
+                    updateOverallSummary();
+                });
+            });
+        }
+
+        function updateSingleCardUI(sub, st) {
+            const card = document.getElementById(`card-${sub.id}`);
+            const subTotalEl = document.getElementById(`sub-total-${sub.id}`);
+            const badgeEl = document.getElementById(`badge-${sub.id}`);
+
+            if (!card || !subTotalEl || !badgeEl) return;
+
+            const isFailed = st.grade === 'F' && !sub.isOptional;
+            const isInvalid = (examMode !== 'annual' && !st.halfValid) || (examMode !== 'half' && !st.annualValid);
+
+            card.className = `bg-white dark:bg-slate-900 rounded-2xl p-4 border-2 shadow-sm smooth-transition ${
+                isInvalid
+                    ? 'border-rose-500 dark:border-rose-600'
+                    : isFailed
+                        ? 'border-rose-400 dark:border-rose-700 bg-rose-50/30 dark:bg-rose-950/20'
+                        : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+            }`;
+
+            const halfInput = card.querySelector('input[data-term="half"]');
+            const halfErr = document.getElementById(`err-half-${sub.id}`);
+            if (halfInput) {
+                halfInput.className = `exam-input font-num w-full h-12 pl-3 pr-11 text-center text-lg font-extrabold rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 border-2 ${
+                    !st.halfValid 
+                        ? 'border-rose-500 focus:ring-rose-500' 
+                        : 'border-slate-300 dark:border-slate-600 focus:border-sky-600 dark:focus:border-sky-400'
+                } focus:outline-none focus:ring-4 focus:ring-sky-500/20 shadow-inner smooth-transition`;
+            }
+            if (halfErr) halfErr.classList.toggle('hidden', st.halfValid);
+
+            const annInput = card.querySelector('input[data-term="annual"]');
+            const annErr = document.getElementById(`err-annual-${sub.id}`);
+            if (annInput) {
+                annInput.className = `exam-input font-num w-full h-12 pl-3 pr-11 text-center text-lg font-extrabold rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 border-2 ${
+                    !st.annualValid 
+                        ? 'border-rose-500 focus:ring-rose-500' 
+                        : 'border-slate-300 dark:border-slate-600 focus:border-teal-600 dark:focus:border-teal-400'
+                } focus:outline-none focus:ring-4 focus:ring-teal-500/20 shadow-inner smooth-transition`;
+            }
+            if (annErr) annErr.classList.toggle('hidden', st.annualValid);
+
+            subTotalEl.innerHTML = `${st.total !== null ? st.total : '0'}<span class="text-xs font-normal text-slate-400">/${st.maxTotal}</span>`;
+            badgeEl.className = `font-num px-3 py-2 rounded-xl border-2 text-xs sm:text-sm font-extrabold min-w-[88px] text-center ${getBadgeClasses(st.grade)} smooth-transition`;
+            badgeEl.innerText = st.grade ? `${st.grade} (${st.gp.toFixed(2)})` : 'গ্রেড —';
+        }
+
+        function updateOverallSummary() {
+            const stateObj = ensureCurrentState();
+            const subjects = getSubjectsList();
+
+            let halfTotal = 0, halfMaxTotal = 0;
+            let annualTotal = 0, annualMaxTotal = 0;
+            let grandTotal = 0, grandMaxTotal = 0;
+            let completedFullMarks = 0;
+
+            let activeSubjectsCount = 0;
+            let compulsorySubjectsCount = 0;
+            let completedSubjectsCount = 0;
+
+            let compulsoryGP = 0;
+            let optionalBonusGP = 0;
+            let hasOptionalSubject = false;
+
+            let failedCompulsoryList = [];
+            let hasInvalid = false;
+
+            subjects.forEach(sub => {
+                const st = stateObj[sub.id];
+                evaluateSubject(sub, st);
+
+                if (examMode === 'half' && sub.halfMax === 0) return;
+
+                activeSubjectsCount++;
+                if (sub.isOptional) {
+                    hasOptionalSubject = true;
+                } else {
+                    compulsorySubjectsCount++;
+                }
+
+                if ((examMode !== 'annual' && !st.halfValid) || (examMode !== 'half' && !st.annualValid)) {
+                    hasInvalid = true;
+                }
+
+                halfMaxTotal += sub.halfMax;
+                annualMaxTotal += sub.annualMax;
+                grandMaxTotal += st.maxTotal;
+
+                if (sub.halfMax > 0 && st.halfMarks !== '' && st.halfValid) {
+                    halfTotal += parseFloat(st.halfMarks);
+                }
+                if (sub.annualMax > 0 && st.annualMarks !== '' && st.annualValid) {
+                    annualTotal += parseFloat(st.annualMarks);
+                }
+
+                if (st.gp !== null) {
+                    completedSubjectsCount++;
+                    grandTotal += st.total;
+                    completedFullMarks += st.maxTotal;
+
+                    if (sub.isOptional) {
+                        if (st.gp > 2.00) {
+                            optionalBonusGP = Math.round((st.gp - 2.00) * 100) / 100;
+                        }
+                    } else {
+                        compulsoryGP += st.gp;
+                        if (st.grade === 'F') {
+                            failedCompulsoryList.push(sub.name);
+                        }
+                    }
+                }
+            });
+
+            const gpaTitleMap = {
+                half: 'অর্ধবার্ষিক জিপিএ (GPA)',
+                annual: 'বার্ষিক জিপিএ (GPA)',
+                combined: 'সমন্বিত চূড়ান্ত জিপিএ (GPA)'
+            };
+            document.getElementById('gpa-title-label').innerText = gpaTitleMap[examMode];
+
+            const subtotalsGrid = document.getElementById('subtotals-grid');
+            if (examMode === 'combined') {
+                subtotalsGrid.classList.remove('hidden');
+                document.getElementById('half-yearly-total').innerText = Math.round(halfTotal * 100) / 100;
+                document.getElementById('half-yearly-max').innerText = halfMaxTotal;
+                document.getElementById('annual-total').innerText = Math.round(annualTotal * 100) / 100;
+                document.getElementById('annual-max').innerText = annualMaxTotal;
+                document.getElementById('grand-total-label').innerText = 'সর্বমোট প্রাপ্ত নম্বর (অর্ধ + বার্ষিক)';
+            } else {
+                subtotalsGrid.classList.add('hidden');
+                document.getElementById('grand-total-label').innerText = examMode === 'half' ? 'অর্ধবার্ষিক মোট প্রাপ্ত নম্বর' : 'বার্ষিক মোট প্রাপ্ত নম্বর';
+            }
+
+            document.getElementById('grand-total').innerText = Math.round(grandTotal * 100) / 100;
+            document.getElementById('grand-total-max').innerText = grandMaxTotal;
+            document.getElementById('completed-subjects').innerText = completedSubjectsCount;
+            document.getElementById('total-subjects-count').innerText = activeSubjectsCount;
+
+            const effectiveTotalGP = compulsoryGP + optionalBonusGP;
+            document.getElementById('total-gp').innerText = effectiveTotalGP.toFixed(2);
+
+            const pct = completedFullMarks > 0 ? (grandTotal / completedFullMarks) * 100 : 0;
+            document.getElementById('avg-percentage').innerText = `${pct.toFixed(2)}%`;
+
+            const optBox = document.getElementById('optional-bonus-box');
+            if (hasOptionalSubject) {
+                optBox.classList.remove('hidden');
+                document.getElementById('optional-bonus-val').innerText = `+${optionalBonusGP.toFixed(2)}`;
+            } else {
+                optBox.classList.add('hidden');
+            }
+
+            const failedAlert = document.getElementById('failed-alert');
+            if (failedCompulsoryList.length > 0) {
+                failedAlert.classList.remove('hidden');
+                document.getElementById('failed-names').innerText = failedCompulsoryList.join(', ');
+            } else {
+                failedAlert.classList.add('hidden');
+            }
+
+            const gpaEl = document.getElementById('final-gpa');
+            const gradeEl = document.getElementById('final-grade');
+            const badgeEl = document.getElementById('status-badge');
+            const bannerEl = document.getElementById('result-banner');
+            const feedbackEl = document.getElementById('feedback-box');
+
+            const defaultBannerClass = selectedBoard === 'madrasa'
+                ? 'bg-gradient-to-br from-indigo-800 via-indigo-700 to-emerald-800 p-6 text-white text-center smooth-transition'
+                : 'bg-gradient-to-br from-emerald-700 via-teal-700 to-emerald-800 p-6 text-white text-center smooth-transition';
+
+            if (hasInvalid) {
+                gpaEl.innerText = '—';
+                gradeEl.innerText = 'ভুল নম্বর';
+                badgeEl.innerText = 'সঠিক নম্বর দিন';
+                bannerEl.className = 'bg-gradient-to-br from-rose-600 to-red-700 p-6 text-white text-center smooth-transition';
+                feedbackEl.innerText = 'অনুগ্রহ করে নির্ধারিত পূর্ণমানের মধ্যে সঠিক নম্বর বসান।';
+                return;
+            }
+
+            if (completedSubjectsCount === 0) {
+                gpaEl.innerText = '0.00';
+                gradeEl.innerText = '—';
+                badgeEl.innerText = 'নম্বর প্রদানের অপেক্ষায়';
+                bannerEl.className = defaultBannerClass;
+                feedbackEl.innerText = 'বাম পাশের প্রতিটি বিষয়ের সাদা ঘরে প্রাপ্ত নম্বর লিখুন।';
+                return;
+            }
+
+            const hasFailed = failedCompulsoryList.length > 0;
+            let rawGpa = 0;
+            if (!hasFailed && compulsorySubjectsCount > 0) {
+                rawGpa = Math.min(5.00, effectiveTotalGP / compulsorySubjectsCount);
+            }
+
+            const finalGpa = rawGpa.toFixed(2);
+            const letterGrade = getOverallLetterGrade(parseFloat(finalGpa), hasFailed);
+
+            gpaEl.innerText = finalGpa;
+            gradeEl.innerText = letterGrade;
+
+            if (hasFailed) {
+                badgeEl.innerText = 'অকৃতকার্য (Failed)';
+                bannerEl.className = 'bg-gradient-to-br from-rose-600 to-red-800 p-6 text-white text-center smooth-transition';
+                feedbackEl.innerText = 'এক বা একাধিক আবশ্যিক বিষয়ে ৩৩%-এর কম নম্বর পাওয়ায় সামগ্রিক ফলাফল অকৃতকার্য এসেছে।';
+            } else if (completedSubjectsCount < activeSubjectsCount) {
+                badgeEl.innerText = `আংশিক হিসাব (${completedSubjectsCount}/${activeSubjectsCount} বিষয়)`;
+                bannerEl.className = 'bg-gradient-to-br from-amber-600 to-orange-700 p-6 text-white text-center smooth-transition';
+                feedbackEl.innerText = `এখনো ${activeSubjectsCount - completedSubjectsCount}টি বিষয়ের নম্বর দেওয়া বাকি আছে। সবগুলো দিলে চূড়ান্ত জিপিএ পাবেন।`;
+            } else {
+                badgeEl.innerText = 'কৃতকার্য (Passed)';
+                bannerEl.className = defaultBannerClass;
+                if (parseFloat(finalGpa) === 5.00) {
+                    feedbackEl.innerText = selectedBoard === 'madrasa'
+                        ? 'মাশাআল্লাহ! আপনি সব বিষয়ে সর্বোচ্চ জিপিএ ৫.০০ (A+) অর্জন করেছেন!'
+                        : 'অভিনন্দন! আপনি সব বিষয়ে সর্বোচ্চ জিপিএ ৫.০০ (A+) অর্জন করেছেন!';
+                } else if (parseFloat(finalGpa) >= 4.00) {
+                    feedbackEl.innerText = 'অভিনন্দন! আপনার ফলাফল অত্যন্ত প্রশংসনীয় হয়েছে।';
+                } else {
+                    feedbackEl.innerText = 'অভিনন্দন! আপনি সফলভাবে সব বিষয়ে উত্তীর্ণ হয়েছেন।';
+                }
+            }
+        }
+
+        // ==========================================
+        // ইভেন্ট লিসেনারসমূহ
+        // ==========================================
+        document.getElementById('board-general-btn').addEventListener('click', () => {
+            if (selectedBoard === 'general') return;
+            selectedBoard = 'general';
+            updateSelectorsUI();
+            renderSubjects();
+            updateOverallSummary();
+        });
+
+        document.getElementById('board-madrasa-btn').addEventListener('click', () => {
+            if (selectedBoard === 'madrasa') return;
+            selectedBoard = 'madrasa';
+            updateSelectorsUI();
+            renderSubjects();
+            updateOverallSummary();
+        });
+
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                examMode = btn.dataset.mode;
+                updateSelectorsUI();
+                renderSubjects();
+                updateOverallSummary();
+            });
+        });
+
+        document.getElementById('sample-btn').addEventListener('click', () => {
+            const stateObj = ensureCurrentState();
+            const subjects = getSubjectsList();
+
+            subjects.forEach(sub => {
+                stateObj[sub.id].halfMarks = sub.halfMax > 0 ? sub.sampleHalf.toString() : '';
+                stateObj[sub.id].annualMarks = sub.annualMax > 0 ? sub.sampleAnnual.toString() : '';
+                stateObj[sub.id].halfValid = true;
+                stateObj[sub.id].annualValid = true;
+            });
+
+            renderSubjects();
+            updateOverallSummary();
+        });
+
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            const key = getConfigKey();
+            delete marksData[key];
+            ensureCurrentState();
+            renderSubjects();
+            updateOverallSummary();
+        });
+
+        // গ্রেডিং স্কেল মোডাল
+        const gradingModal = document.getElementById('grading-modal');
+        document.getElementById('open-grading-modal').addEventListener('click', () => {
+            gradingModal.classList.remove('hidden');
+            gradingModal.classList.add('flex');
+        });
+        document.getElementById('close-grading-modal').addEventListener('click', () => {
+            gradingModal.classList.add('hidden');
+            gradingModal.classList.remove('flex');
+        });
+        gradingModal.addEventListener('click', (e) => {
+            if (e.target === gradingModal) {
+                gradingModal.classList.add('hidden');
+                gradingModal.classList.remove('flex');
+            }
+        });
+
+        // ডার্ক / লাইট মোড টগল
+        const themeToggle = document.getElementById('theme-toggle');
+        const htmlEl = document.documentElement;
+        if (localStorage.getItem('bd-madrasa-gpa-theme') === 'dark') {
+            htmlEl.classList.add('dark');
+        }
+        themeToggle.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            localStorage.setItem('bd-madrasa-gpa-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // ফলাফল কপি বাটন
+        document.getElementById('copy-btn').addEventListener('click', () => {
+            const clsMeta = CLASSES_META.find(c => c.id === selectedClass);
+            const stateObj = ensureCurrentState();
+            const subjects = getSubjectsList();
+
+            const boardLabel = selectedBoard === 'madrasa' ? 'মাদ্রাসা শিক্ষা বোর্ড' : 'বাংলাদেশ শিক্ষা বোর্ড (সাধারণ স্কুল)';
+            const modeLabel = examMode === 'half' ? 'অর্ধবার্ষিক পরীক্ষা' : examMode === 'annual' ? 'বার্ষিক পরীক্ষা' : 'সমন্বিত (অর্ধবার্ষিক + বার্ষিক)';
+            
+            let grpLabel = '';
+            if (selectedClass === '9' || selectedClass === '10') {
+                const grpMap = {
+                    science: 'বিজ্ঞান বিভাগ',
+                    humanities: 'মানবিক বিভাগ',
+                    business: 'ব্যবসায় শিক্ষা বিভাগ',
+                    general: 'সাধারণ বিভাগ'
+                };
+                grpLabel = ` (${grpMap[selectedGroup]})`;
+            }
+
+            let text = `📊 ${boardLabel} — জিপিএ ফলাফল\n`;
+            text += `শ্রেণি: ${clsMeta.name}${grpLabel} | পরীক্ষা: ${modeLabel}\n`;
+            text += `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+
+            subjects.forEach((sub, idx) => {
+                if (examMode === 'half' && sub.halfMax === 0) return;
+                const st = stateObj[sub.id];
+                const optMark = sub.isOptional ? ' [ঐচ্ছিক]' : '';
+
+                if (st.total !== null) {
+                    if (examMode === 'combined' && sub.halfMax > 0) {
+                        const h = st.halfMarks !== '' ? st.halfMarks : '0';
+                        const a = st.annualMarks !== '' ? st.annualMarks : '0';
+                        text += `${idx + 1}. ${sub.name}${optMark}: অর্ধ (${h}) + বার্ষিক (${a}) = ${st.total}/${st.maxTotal} [${st.grade} | ${st.gp.toFixed(2)}]\n`;
+                    } else {
+                        text += `${idx + 1}. ${sub.name}${optMark}: ${st.total}/${st.maxTotal} [${st.grade} | ${st.gp.toFixed(2)}]\n`;
+                    }
+                } else {
+                    text += `${idx + 1}. ${sub.name}${optMark}: নম্বর দেওয়া হয়নি\n`;
+                }
+            });
+
+            text += `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            if (examMode === 'combined') {
+                text += `অর্ধবার্ষিক মোট: ${document.getElementById('half-yearly-total').innerText} / ${document.getElementById('half-yearly-max').innerText}\n`;
+                text += `বার্ষিক মোট: ${document.getElementById('annual-total').innerText} / ${document.getElementById('annual-max').innerText}\n`;
+            }
+            text += `সর্বমোট প্রাপ্ত নম্বর: ${document.getElementById('grand-total').innerText} / ${document.getElementById('grand-total-max').innerText}\n`;
+            text += `শতকরা গড়: ${document.getElementById('avg-percentage').innerText}\n`;
+            text += `চূড়ান্ত জিপিএ (GPA): ${document.getElementById('final-gpa').innerText} / 5.00\n`;
+            text += `সামগ্রিক গ্রেড: ${document.getElementById('final-grade').innerText}\n`;
+
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = text;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextarea);
+
+            const toast = document.getElementById('toast');
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2500);
+        });
+
+        // প্রাথমিক লোড (মাদ্রাসা শিক্ষা বোর্ড, ৪র্থ শ্রেণি, সমন্বিত মোড)
+        updateSelectorsUI();
+        renderSubjects();
+        updateOverallSummary();
+    </script>
+</body>
+</html>
+
+
+ 
