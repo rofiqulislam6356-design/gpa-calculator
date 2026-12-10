@@ -3,6 +3,7 @@
 <html lang="bn" class="light">
 <head>
     <meta charset="UTF-8">
+     <link rel="manifest" href="./manifest.json">  
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>বাংলাদেশ ও মাদ্রাসা শিক্ষা বোর্ড জিপিএ ক্যালকুলেটর (১ম - ১০ম শ্রেণি)</title>
     <!-- Tailwind CSS -->
